@@ -2,16 +2,26 @@
 {
   const $ = (id) => document.getElementById(id)
 
+  // --- Menú en pantallas chicas ---
+  const menu = $('menu'), abrir = $('abrir-menu')
+  const mostrar = (si) => { menu.classList.toggle('abierto', si); abrir.setAttribute('aria-expanded', String(si)) }
+  abrir.onclick = () => mostrar(!menu.classList.contains('abierto'))
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { mostrar(false); abrir.focus() } })
+
   // --- Descarga recomendada según el sistema ---
   const agente = navigator.userAgent
   const movil = /Android|iPhone|iPad|Mobile/i.test(agente) || (/Mac/.test(agente) && navigator.maxTouchPoints > 1)
   const so = movil ? null : /Windows/.test(agente) ? 'windows' : /Mac/.test(agente) ? 'mac' : null
+  const principal = $('descarga-principal')
   if (so) {
-    const enlace = document.querySelector(`[data-so=${so}]`)
-    enlace.classList.add('tuyo')
-    $('descarga-principal').textContent = so === 'windows' ? 'Descargar para Windows' : 'Descargar para Mac'
-    if (so === 'windows') $('descarga-principal').href = enlace.href
-  } else if (movil) $('nota-sistema').textContent = 'Es una app de escritorio: descárgala desde una computadora con Windows o un Mac con chip Apple.'
+    document.querySelector(`[data-so=${so}]`)?.classList.add('tuyo')
+    if (principal) principal.textContent = so === 'windows' ? 'Descargar para Windows' : 'Descargar para Mac'
+  } else if (movil && principal) $('nota-sistema').textContent = 'Es una app de escritorio: descárgala desde una computadora con Windows o un Mac con chip Apple.'
+}
+
+// Solo en la portada
+if (document.getElementById('escenario')) {
+  const $ = (id) => document.getElementById(id)
 
   // --- Demostración ---
   const CANTANTES = { A: ['Ana', '#ffd400', '#a3122a'], L: ['Luis', '#35c6e8', '#006a86'] }
