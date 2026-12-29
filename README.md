@@ -6,20 +6,24 @@ Es un sitio estático hecho con [Astro](https://astro.build), alojado en Cloudfl
 
 ## Empezar
 
-Necesitas Node 24.
+Necesitas Node 24. Bun se instala con `npm install`.
 
 ```sh
 npm install
 npm run dev         # http://localhost:4321, con recarga
 ```
 
-| Comando | Qué hace |
-|---|---|
-| `npm run build` | Genera el sitio en `dist` |
-| `npm run ver` | Sirve lo generado en http://127.0.0.1:4173 |
-| `npx wrangler dev` | Sirve lo generado como Cloudflare, con sus cabeceras y su página 404 |
-| `npm run comprobar` | Tipos, compilación y ensayo del despliegue. Pásalo antes de cada PR |
-| `npm run desplegar` | Compila y publica |
+| Comando             | Qué hace                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `npm run build`     | Genera el sitio en `dist`                                                            |
+| `npm run ver`       | Sirve lo generado en http://127.0.0.1:4173                                           |
+| `npx wrangler dev`  | Sirve lo generado como Cloudflare, con sus cabeceras y su página 404                 |
+| `npm test`          | Pruebas, con `bun test`                                                              |
+| `npm run lint`      | Lint, con `bun lint`                                                                 |
+| `npm run check`     | Tipos: `bun check` para TypeScript y `astro check` para los `.astro`                 |
+| `npm run fmt`       | Da formato, con `bun fmt`                                                            |
+| `npm run comprobar` | Todo lo anterior, la compilación y un ensayo del despliegue. Pásalo antes de cada PR |
+| `npm run desplegar` | Compila y publica                                                                    |
 
 ## Dónde está cada cosa
 

@@ -12,8 +12,13 @@ import Pagina from '../plantillas/Pagina.astro'
   descripcion="Quitar la voz, letra sincronizada, dúos y coros, sala para pedir canciones desde el celular, segunda pantalla, fondos propios y exportación a video."
   miga="Funciones"
 >
-  <Titular titulo="Todo lo que necesitas para tu noche de karaoke" texto="Desde el archivo de audio hasta la última canción de la cola, en un solo programa." />
-  {DETALLES.map((detalle, i) => <Detalle {...detalle} inverso={i % 2 === 1} />)}
+  <Titular
+    titulo="Todo lo que necesitas para tu noche de karaoke"
+    texto="Desde el archivo de audio hasta la última canción de la cola, en un solo programa."
+  />
+  {DETALLES.map((detalle, i) => (
+    <Detalle {...detalle} inverso={i % 2 === 1} />
+  ))}
   <section class="tarjetas">
     <h2>Y también</h2>
     <ListaDatos datos={OTRAS} />

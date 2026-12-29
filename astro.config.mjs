@@ -10,5 +10,5 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'never' },
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [sitemap()],
-  devToolbar: { enabled: false },
+  devToolbar: { enabled: false }
 })

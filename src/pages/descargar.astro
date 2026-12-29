@@ -9,53 +9,83 @@ import { fechaLarga } from '../utiles/texto'
 
 <Pagina
   titulo="Descargar karaoke gratis para Windows y Mac · Shinobi Karaoke"
-  descripcion="Descarga Shinobi Karaoke gratis para Windows 10 y 11 o Mac con chip Apple. Requerimientos y pasos de instalación, sin registro ni anuncios."
+  descripcion="Descarga Shinobi Karaoke gratis para Windows 10 y 11 o Mac con chip Apple. Requerimientos del sistema e instalación paso a paso."
   miga="Descargar"
 >
-  <Titular titulo="Descarga Shinobi Karaoke" texto="Gratis, sin registro y sin anuncios." />
+  <Titular
+    titulo="Descarga Shinobi Karaoke"
+    texto="Gratis y de código abierto, para Windows y Mac."
+  />
   <section class="descargar" id="descargar">
     <h2>Elige tu sistema</h2>
-    <p class="nota">Versión {VERSION_ACTUAL.version}, del {fechaLarga(VERSION_ACTUAL.fecha)}. <a href="/novedades">Qué trae de nuevo</a></p>
+    <p class="nota">
+      Versión {VERSION_ACTUAL.version}, del {fechaLarga(VERSION_ACTUAL.fecha)}.{' '}
+      <a href="/novedades">Qué trae de nuevo</a>
+    </p>
     <div class="sistemas">
-      {
-        DESCARGAS.map(({ so, nombre, requisito, accion, href }) => (
-          <a class="tarjeta" data-so={so} href={href}>
-            <b>{nombre}</b>
-            <span>{requisito}</span>
-            <em>{accion}</em>
-          </a>
-        ))
-      }
+      {DESCARGAS.map(({ so, nombre, requisito, accion, href }) => (
+        <a class="tarjeta" data-so={so} href={href}>
+          <b>{nombre}</b>
+          <span>{requisito}</span>
+          <em>{accion}</em>
+        </a>
+      ))}
     </div>
-    <p>¿Usas Linux? La <a href={LINUX.href}>{LINUX.version}</a> es la última versión que funciona ahí; ya no se desarrolla. También están <a href={ENLACES.versiones}>todas las versiones anteriores</a>.</p>
+    <p>
+      ¿Usas Linux? La <a href={LINUX.href}>{LINUX.version}</a> es la última versión que funciona
+      ahí; ya no se desarrolla. También están{' '}
+      <a href={ENLACES.versiones}>todas las versiones anteriores</a>.
+    </p>
   </section>
   <Requisitos />
   <section class="instalar" id="instalar">
     <h2>Tu sistema te mostrará un aviso</h2>
-    <p>Es normal: la app aún no lleva la firma comercial con la que Windows y macOS reconocen a quien hace un programa. El aviso no significa que haya un virus. Continúa solo si la descargaste desde aquí o desde la <a href={ENLACES.versiones}>página del proyecto</a>. Si tu sistema dice que detectó software malicioso, no la abras y <a href={ENLACES.problemas}>avísanos</a>.</p>
+    <p>
+      Es normal: la app aún no lleva la firma comercial con la que Windows y macOS reconocen a quien
+      hace un programa. El aviso no significa que haya un virus. Continúa solo si la descargaste
+      desde aquí o desde la <a href={ENLACES.versiones}>página del proyecto</a>. Si tu sistema dice
+      que detectó software malicioso, no la abras y <a href={ENLACES.problemas}>avísanos</a>.
+    </p>
     <div class="dos">
       <article id="windows">
         <h3>En Windows</h3>
         <ol>
           <li>Abre el archivo que descargaste.</li>
-          <li>Si aparece <b>Windows protegió su PC</b>, pulsa <b>Más información</b>.</li>
-          <li>Pulsa <b>Ejecutar de todas formas</b>.</li>
+          <li>
+            Si aparece <b>Windows protegió su PC</b>, pulsa <b>Más información</b>.
+          </li>
+          <li>
+            Pulsa <b>Ejecutar de todas formas</b>.
+          </li>
           <li>La app se instala sola y se abre al terminar.</li>
         </ol>
-        <p>Con el Control inteligente de aplicaciones de Windows 11 activado no se puede instalar por ahora.</p>
+        <p>
+          Con el Control inteligente de aplicaciones de Windows 11 activado no se puede instalar por
+          ahora.
+        </p>
       </article>
       <article id="mac">
         <h3>En Mac</h3>
         <ol>
-          <li>Abre el <b>.dmg</b> y arrastra Shinobi Karaoke a <b>Aplicaciones</b>.</li>
-          <li>Ábrela desde ahí. Cuando macOS avise, pulsa <b>Aceptar</b> o <b>Listo</b>, no «Mover a la Papelera».</li>
-          <li>Ve a <b>Configuración del Sistema › Privacidad y seguridad</b>, baja hasta Seguridad y pulsa <b>Abrir de todos modos</b>.</li>
+          <li>
+            Abre el <b>.dmg</b> y arrastra Shinobi Karaoke a <b>Aplicaciones</b>.
+          </li>
+          <li>
+            Ábrela desde ahí. Cuando macOS avise, pulsa <b>Aceptar</b> o <b>Listo</b>, no «Mover a
+            la Papelera».
+          </li>
+          <li>
+            Ve a <b>Configuración del Sistema › Privacidad y seguridad</b>, baja hasta Seguridad y
+            pulsa <b>Abrir de todos modos</b>.
+          </li>
           <li>Confirma, con tu contraseña si te la pide.</li>
         </ol>
         <p>Solo hace falta la primera vez. Los Mac con Intel no son compatibles.</p>
       </article>
     </div>
-    <a class="enlace" href={ENLACES.instalar}>Guía completa: problemas, actualizar y desinstalar</a>
+    <a class="enlace" href={ENLACES.instalar}>
+      Guía completa: problemas, actualizar y desinstalar
+    </a>
   </section>
 </Pagina>
 

@@ -15,7 +15,11 @@ const { href, imagen, titulo, texto, ancha = false, enfoque } = Astro.props
 ---
 
 <a href={href} class:list={['tarjeta', enfoque, { ancha }]}>
-  <Captura src={imagen} alt="" sizes={ancha ? '(max-width: 900px) 90vw, 740px' : '(max-width: 900px) 90vw, 540px'} />
+  <Captura
+    src={imagen}
+    alt=""
+    sizes={ancha ? '(max-width: 900px) 90vw, 740px' : '(max-width: 900px) 90vw, 540px'}
+  />
   <div>
     <h3>{titulo}</h3>
     <p>{texto}</p>

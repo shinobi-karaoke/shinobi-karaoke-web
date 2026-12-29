@@ -11,8 +11,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "ver": "astro preview --port 4173 --host 127.0.0.1",
-    "typecheck": "astro check",
-    "comprobar": "npm run typecheck && npm run build && wrangler deploy --dry-run",
+    "test": "bun test src",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "check": "bun check --no-script && astro check",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "comprobar": "npm run fmt:check && npm run lint && npm run check && npm test && npm run build && wrangler deploy --dry-run",
     "desplegar": "npm run build && wrangler deploy"
   },
   "dependencies": {
@@ -22,7 +26,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/bun": "1.5.0",
+    "bun": "1.5.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
     "wrangler": "4.177.0"
+  },
+  "allowScripts": {
+    "bun@1.5.0": true
   }
 }

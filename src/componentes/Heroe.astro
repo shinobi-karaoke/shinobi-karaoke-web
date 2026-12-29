@@ -12,12 +12,21 @@ import SelectorDeFondo from './SelectorDeFondo.astro'
   <SelectorDeFondo />
   <div class="frente">
     <h1>Aplicación gratuita de karaoke</h1>
-    <p>Quita la voz de tus canciones, pon la letra a tiempo y canta a pantalla completa. Software libre, en tu propia computadora.</p>
+    <p>
+      Quita la voz de tus canciones, pon la letra a tiempo y canta a pantalla completa. Software
+      libre, en tu propia computadora.
+    </p>
     <div class="acciones">
-      <Boton id="descarga-principal" href="/descargar">Descargar gratis</Boton>
-      <Boton variante="vidrio" href="#prueba">Ver cómo se canta</Boton>
+      <Boton id="descarga-principal" href="/descargar">
+        Descargar gratis
+      </Boton>
+      <Boton variante="vidrio" href="#prueba">
+        Ver cómo se canta
+      </Boton>
     </div>
-    <p class="nota" id="nota-sistema">Para Windows 10 y 11, y Mac con chip Apple.</p>
+    <p class="nota" id="nota-sistema">
+      Para Windows 10 y 11, y Mac con chip Apple.
+    </p>
   </div>
   <div class="ventana" data-ventana>
     <Ninja />
@@ -33,9 +42,11 @@ import SelectorDeFondo from './SelectorDeFondo.astro'
 <script>
   import { esMovil, sistema } from '../scripts/descarga'
   if (sistema) {
-    document.getElementById('descarga-principal')!.textContent = sistema === 'windows' ? 'Descargar para Windows' : 'Descargar para Mac'
+    document.getElementById('descarga-principal')!.textContent =
+      sistema === 'windows' ? 'Descargar para Windows' : 'Descargar para Mac'
   } else if (esMovil) {
-    document.getElementById('nota-sistema')!.textContent = 'Es una app de escritorio: descárgala desde una computadora con Windows o un Mac con chip Apple.'
+    document.getElementById('nota-sistema')!.textContent =
+      'Es una app de escritorio: descárgala desde una computadora con Windows o un Mac con chip Apple.'
   }
 </script>
 
@@ -47,9 +58,7 @@ import SelectorDeFondo from './SelectorDeFondo.astro'
     padding-top: clamp(130px, 17vh, 180px);
     padding-bottom: 0;
     border-bottom: 1px solid var(--linea);
-    background:
-      radial-gradient(ellipse 60% 46% at 50% 66%, #4a121b, transparent),
-      var(--noche);
+    background: radial-gradient(ellipse 60% 46% at 50% 66%, #4a121b, transparent), var(--noche);
     text-align: center;
   }
   .frente {

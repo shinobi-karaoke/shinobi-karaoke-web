@@ -8,21 +8,27 @@ import { COLUMNAS, REQUISITOS } from '../datos/requisitos'
     <thead>
       <tr>
         <td></td>
-        {COLUMNAS.map((columna) => <th scope="col">{columna}</th>)}
+        {COLUMNAS.map((columna) => (
+          <th scope="col">{columna}</th>
+        ))}
       </tr>
     </thead>
     <tbody>
-      {
-        REQUISITOS.map(({ nombre, valores }) => (
-          <tr>
-            <th scope="row">{nombre}</th>
-            {valores.map((valor, i) => <td data-columna={COLUMNAS[i]}>{valor}</td>)}
-          </tr>
-        ))
-      }
+      {REQUISITOS.map(({ nombre, valores }) => (
+        <tr>
+          <th scope="row">{nombre}</th>
+          {valores.map((valor, i) => (
+            <td data-columna={COLUMNAS[i]}>{valor}</td>
+          ))}
+        </tr>
+      ))}
     </tbody>
   </table>
-  <p class="nota">La primera vez se descargan entre 1 y 6 GB, según tu equipo. El espacio libre incluye esa preparación y 1 GB para canciones: unas 70, a 14 MB cada una. Las que vienen de FLAC o WAV ocupan unos 70 MB. No funciona en Mac con Intel ni en Windows con procesador ARM.</p>
+  <p class="nota">
+    La primera vez se descargan entre 1 y 6 GB, según tu equipo. El espacio libre incluye esa
+    preparación y 1 GB para canciones: unas 70, a 14 MB cada una. Las que vienen de FLAC o WAV
+    ocupan unos 70 MB. No funciona en Mac con Intel ni en Windows con procesador ARM.
+  </p>
 </section>
 
 <style>

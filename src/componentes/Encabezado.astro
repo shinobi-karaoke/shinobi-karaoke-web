@@ -7,13 +7,31 @@ const { actual } = Astro.props as { actual: string }
 ---
 
 <header>
-  <a href="/" class="marca" aria-label="Shinobi Karaoke, inicio"><Logo tamano="chico" /></a>
+  <a href="/" class="marca" aria-label="Shinobi Karaoke, inicio">
+    <Logo tamano="chico" />
+  </a>
   <nav id="menu" aria-label="Principal">
-    {MENU.map(({ href, texto }) => <a href={href} aria-current={href === actual ? 'page' : undefined}>{texto}</a>)}
-    <a class="solo-movil" href="/descargar" aria-current={actual === '/descargar' ? 'page' : undefined}>Descargar</a>
+    {MENU.map(({ href, texto }) => (
+      <a href={href} aria-current={href === actual ? 'page' : undefined}>
+        {texto}
+      </a>
+    ))}
+    <a
+      class="solo-movil"
+      href="/descargar"
+      aria-current={actual === '/descargar' ? 'page' : undefined}
+    >
+      Descargar
+    </a>
   </nav>
-  <div class="descarga"><Boton chico href="/descargar">Descargar</Boton></div>
-  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <div class="descarga">
+    <Boton chico href="/descargar">
+      Descargar
+    </Boton>
+  </div>
+  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">
+    Menú
+  </button>
 </header>
 
 <script>
@@ -24,7 +42,7 @@ const { actual } = Astro.props as { actual: string }
     boton.setAttribute('aria-expanded', String(si))
   }
   boton.addEventListener('click', () => mostrar(!menu.classList.contains('abierto')))
-  addEventListener('keydown', (e) => {
+  window.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !menu.classList.contains('abierto')) return
     mostrar(false)
     boton.focus()
@@ -87,7 +105,9 @@ const { actual } = Astro.props as { actual: string }
     border-radius: 10px;
     background: transparent;
     color: var(--tinta);
-    font: 700 16px/1 Atkinson, sans-serif;
+    font:
+      700 16px/1 Atkinson,
+      sans-serif;
     cursor: pointer;
   }
 

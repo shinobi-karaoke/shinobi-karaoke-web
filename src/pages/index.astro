@@ -13,12 +13,17 @@ import reproductor from '../imagenes/reproductor.png'
 import Pagina from '../plantillas/Pagina.astro'
 import { esquemasDePortada } from '../utiles/esquemas'
 
-const descripcion = 'Karaoke gratis para Windows y Mac: quita la voz de tus canciones, sincroniza la letra y canta a pantalla completa. Sin cuentas ni anuncios.'
+const descripcion =
+  'Karaoke gratis para Windows y Mac: quita la voz de tus canciones, sincroniza la letra y canta a pantalla completa. De código abierto.'
 const captura = await getImage({ src: reproductor, format: 'webp' })
 const esquemas = esquemasDePortada(Astro.site!, descripcion, new URL(captura.src, Astro.site).href)
 ---
 
-<Pagina titulo="Shinobi Karaoke: karaoke gratis para PC y Mac" descripcion={descripcion} esquemas={esquemas}>
+<Pagina
+  titulo="Shinobi Karaoke: karaoke gratis para PC y Mac"
+  descripcion={descripcion}
+  esquemas={esquemas}
+>
   <Heroe />
   <Demostracion />
   <Fiesta />
@@ -27,15 +32,29 @@ const esquemas = esquemasDePortada(Astro.site!, descripcion, new URL(captura.src
       <h2>Un estudio completo en una app</h2>
       <ListaDatos datos={CIFRAS} />
     </div>
-    <div class="rejilla">{PIEZAS.map((pieza) => <Pieza {...pieza} />)}</div>
-    <Boton variante="vidrio" href="/funciones">Ver todas las funciones</Boton>
+    <div class="rejilla">
+      {PIEZAS.map((pieza) => (
+        <Pieza {...pieza} />
+      ))}
+    </div>
+    <Boton variante="vidrio" href="/funciones">
+      Ver todas las funciones
+    </Boton>
   </section>
   <Pasos />
   <section class="comunidad" id="proyecto">
     <div>
       <h2>Karaoke gratis, hecho por quienes cantan</h2>
-      <p>Shinobi Karaoke nace como un pasatiempo y se comparte como software libre. Queremos que crezca como un proyecto de comunidad, hecho entre personas aficionadas al karaoke, cantantes y autores.</p>
-      <p><a class="enlace" href={ENLACES.problemas}>Cuéntanos qué mejorarías</a></p>
+      <p>
+        Shinobi Karaoke nace como un pasatiempo y se comparte como software libre. Queremos que
+        crezca como un proyecto de comunidad, hecho entre personas aficionadas al karaoke, cantantes
+        y autores.
+      </p>
+      <p>
+        <a class="enlace" href={ENLACES.problemas}>
+          Cuéntanos qué mejorarías
+        </a>
+      </p>
     </div>
     <ListaDatos datos={PRINCIPIOS} />
   </section>

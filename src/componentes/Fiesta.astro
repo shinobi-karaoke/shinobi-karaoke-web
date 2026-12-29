@@ -12,11 +12,23 @@ import Captura from './Captura.astro'
     <p class="nuevo">Nuevo en la 0.3.0</p>
     <h2>Arma tu fiesta de karaoke</h2>
     <ListaDatos datos={FIESTA} />
-    <Boton variante="vidrio" href="/guia#fiesta">Cómo abrir una sala</Boton>
+    <Boton variante="vidrio" href="/guia#fiesta">
+      Cómo abrir una sala
+    </Boton>
   </div>
   <div class="pantallas">
-    <Captura class="tele" src={tele} alt="La tele muestra la letra, quién canta y un código QR para pedir canciones" sizes="(max-width: 900px) 90vw, 700px" />
-    <Captura class="celular" src={celular} alt="El celular de una invitada con la lista de canciones y el botón Pedir" sizes="160px" />
+    <Captura
+      class="tele"
+      src={tele}
+      alt="La tele muestra la letra, quién canta y un código QR para pedir canciones"
+      sizes="(max-width: 900px) 90vw, 700px"
+    />
+    <Captura
+      class="celular"
+      src={celular}
+      alt="El celular de una invitada con la lista de canciones y el botón Pedir"
+      sizes="160px"
+    />
   </div>
 </section>
 
@@ -26,9 +38,7 @@ import Captura from './Captura.astro'
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
     align-items: center;
     gap: 48px clamp(28px, 5vw, 72px);
-    background:
-      radial-gradient(ellipse 50% 70% at 80% 50%, #3a0f18, transparent),
-      var(--panel);
+    background: radial-gradient(ellipse 50% 70% at 80% 50%, #3a0f18, transparent), var(--panel);
   }
   .nuevo {
     margin-bottom: 12px;

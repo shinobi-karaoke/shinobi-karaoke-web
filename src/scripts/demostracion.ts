@@ -8,13 +8,13 @@ interface Cantante {
 }
 const CANTANTES: Record<Voz, Cantante> = {
   A: { nombre: 'Ana', color: '#ffd400', oscuro: '#a3122a' },
-  L: { nombre: 'Luis', color: '#35c6e8', oscuro: '#006a86' },
+  L: { nombre: 'Luis', color: '#35c6e8', oscuro: '#006a86' }
 }
 const LETRA: [Voz, string][] = [
   ['A', 'Se enciende la noche en la ciudad'],
   ['L', 'y el tejado empieza a cantar'],
   ['A', 'Nadie nos oye llegar'],
-  ['L', 'pero todos van a corear'],
+  ['L', 'pero todos van a corear']
 ]
 const DURA = 3400
 const PASO = DURA + 500
@@ -56,7 +56,8 @@ function pintar(): void {
     const avance = (t - inicio) / DURA
     fila.style.setProperty('--voz', CANTANTES[solo ? 'A' : (fila.dataset.voz as Voz)][tono])
     fila.style.setProperty('--avance', `${Math.min(1, Math.max(0, avance)) * 100}%`)
-    fila.className = avance >= 0 && avance <= 1.1 ? 'canta' : avance < 0 && t > inicio - AVISO ? 'entra' : ''
+    fila.className =
+      avance >= 0 && avance <= 1.1 ? 'canta' : avance < 0 && t > inicio - AVISO ? 'entra' : ''
   })
 }
 
@@ -84,7 +85,8 @@ pausa.addEventListener('click', () => {
 })
 for (const boton of document.querySelectorAll<HTMLButtonElement>('[data-opcion]')) {
   boton.addEventListener('click', () => {
-    for (const otro of boton.parentElement!.children) otro.setAttribute('aria-pressed', String(otro === boton))
+    for (const otro of boton.parentElement!.children)
+      otro.setAttribute('aria-pressed', String(otro === boton))
     escenario.dataset[boton.dataset.opcion!] = boton.value
     pintar()
   })

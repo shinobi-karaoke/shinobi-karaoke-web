@@ -15,7 +15,7 @@ export function esquemasDePortada(sitio: URL, descripcion: string, captura: stri
       alternateName: ['ShinobiKaraoke', sitio.host],
       url,
       inLanguage: 'es',
-      publisher: organizacion,
+      publisher: organizacion
     },
     {
       '@type': 'Organization',
@@ -24,7 +24,7 @@ export function esquemasDePortada(sitio: URL, descripcion: string, captura: stri
       url,
       logo: new URL('/icono-512.png', sitio).href,
       sameAs: [ORGANIZACION],
-      founder: CREADORES.map(({ nombre, href }) => ({ '@type': 'Person', name: nombre, url: href })),
+      founder: CREADORES.map(({ nombre, href }) => ({ '@type': 'Person', name: nombre, url: href }))
     },
     {
       '@type': 'SoftwareApplication',
@@ -44,8 +44,8 @@ export function esquemasDePortada(sitio: URL, descripcion: string, captura: stri
       isAccessibleForFree: true,
       license: ENLACES.licencia,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-      publisher: organizacion,
-    },
+      publisher: organizacion
+    }
   ]
 }
 
@@ -53,6 +53,6 @@ export const migas = (sitio: URL, nombre: string, ruta: string): Esquema => ({
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: sitio.href },
-    { '@type': 'ListItem', position: 2, name: nombre, item: new URL(ruta, sitio).href },
-  ],
+    { '@type': 'ListItem', position: 2, name: nombre, item: new URL(ruta, sitio).href }
+  ]
 })

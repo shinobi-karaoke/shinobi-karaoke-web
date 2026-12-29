@@ -4,9 +4,15 @@ import Titular from '../componentes/Titular.astro'
 import Pagina from '../plantillas/Pagina.astro'
 ---
 
-<Pagina titulo="Página no encontrada · Shinobi Karaoke" descripcion="Esta página no existe." indexar={false}>
+<Pagina
+  titulo="Página no encontrada · Shinobi Karaoke"
+  descripcion="Esta página no existe."
+  indexar={false}
+>
   <Titular titulo="Aquí no suena nada" texto="Esta página no existe o cambió de dirección.">
-    <div class="volver"><Boton href="/">Ir al inicio</Boton></div>
+    <div class="volver">
+      <Boton href="/">Ir al inicio</Boton>
+    </div>
   </Titular>
 </Pagina>
 

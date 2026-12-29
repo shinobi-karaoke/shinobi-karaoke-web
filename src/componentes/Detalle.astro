@@ -15,10 +15,14 @@ const { id, titulo, parrafos, imagen, alt, inverso = false } = Astro.props
 ---
 
 <section id={id} class:list={{ inverso }}>
-  <figure><Captura src={imagen} alt={alt} sizes="(max-width: 900px) 90vw, 720px" /></figure>
+  <figure>
+    <Captura src={imagen} alt={alt} sizes="(max-width: 900px) 90vw, 720px" />
+  </figure>
   <div>
     <h2>{titulo}</h2>
-    {parrafos.map((p) => <p>{p}</p>)}
+    {parrafos.map((p) => (
+      <p>{p}</p>
+    ))}
   </div>
 </section>
 

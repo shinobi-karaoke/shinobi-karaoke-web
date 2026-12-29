@@ -30,7 +30,10 @@ html {
 body {
   background: var(--noche);
   color: var(--tinta);
-  font: 400 17px/1.55 Atkinson, system-ui, sans-serif;
+  font:
+    400 17px/1.55 Atkinson,
+    system-ui,
+    sans-serif;
   overflow-x: clip;
 }
 
@@ -80,7 +83,9 @@ kbd {
   border: 1px solid #717896;
   border-radius: 6px;
   background: var(--panel-2);
-  font: 700 15px/1 Atkinson, sans-serif;
+  font:
+    700 15px/1 Atkinson,
+    sans-serif;
 }
 :focus-visible {
   outline: 3px solid var(--oro);

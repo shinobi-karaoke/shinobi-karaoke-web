@@ -1,21 +1,33 @@
 ---
 const FONDOS = [
-  { id: 'luna', nombre: 'Luna y estrellas', trazos: ['M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z', 'M17 3v4M15 5h4'] },
-  { id: 'ecualizador', nombre: 'Ecualizador', trazos: ['M4 20v-6M8 20V9M12 20V4M16 20v-9M20 20v-5'] },
-  { id: 'luces', nombre: 'Luces de escenario', trazos: ['M3 6.5 8 3l3 4.5L6 11Z', 'M13 8.5 21 12M8.5 12.5 11 21M11.5 11l6 6.5'] },
+  {
+    id: 'luna',
+    nombre: 'Luna y estrellas',
+    trazos: ['M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z', 'M17 3v4M15 5h4']
+  },
+  {
+    id: 'ecualizador',
+    nombre: 'Ecualizador',
+    trazos: ['M4 20v-6M8 20V9M12 20V4M16 20v-9M20 20v-5']
+  },
+  {
+    id: 'luces',
+    nombre: 'Luces de escenario',
+    trazos: ['M3 6.5 8 3l3 4.5L6 11Z', 'M13 8.5 21 12M8.5 12.5 11 21M11.5 11l6 6.5']
+  }
 ]
 ---
 
 <div id="selector-de-fondo" role="group" aria-label="Fondo animado">
-  {
-    FONDOS.map(({ id, nombre, trazos }) => (
-      <button type="button" data-fondo={id} title={nombre} aria-label={nombre} aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          {trazos.map((d) => <path d={d} />)}
-        </svg>
-      </button>
-    ))
-  }
+  {FONDOS.map(({ id, nombre, trazos }) => (
+    <button type="button" data-fondo={id} title={nombre} aria-label={nombre} aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {trazos.map((d) => (
+          <path d={d} />
+        ))}
+      </svg>
+    </button>
+  ))}
 </div>
 
 <style>

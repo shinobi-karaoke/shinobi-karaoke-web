@@ -12,48 +12,105 @@ import { fechaLarga } from '../utiles/texto'
   descripcion="Qué información se trata al usar la aplicación y el sitio web de Shinobi Karaoke, con qué fin y qué opciones tiene usted."
   miga="Privacidad"
 >
-  <Titular titulo="Política de privacidad" texto="Qué información se trata al usar Shinobi Karaoke, con qué fin y qué opciones tiene usted." />
+  <Titular
+    titulo="Política de privacidad"
+    texto="Qué información se trata al usar Shinobi Karaoke, con qué fin y qué opciones tiene usted."
+  />
   <section>
-    <p class="nota">Última actualización: <time datetime={ACTUALIZADO}>{fechaLarga(ACTUALIZADO)}</time>.</p>
+    <p class="nota">
+      Última actualización: <time datetime={ACTUALIZADO}>{fechaLarga(ACTUALIZADO)}</time>.
+    </p>
 
     <h2>Introducción</h2>
-    <p>Shinobi Karaoke es un proyecto de software libre a cargo de {CREADORES.map(({ nombre }) => nombre).join(' y ')}. En este documento, «nosotros» se refiere a quienes lo mantienen.</p>
-    <p>Esta política se aplica a la aplicación de escritorio y a este sitio web. Describe cómo funcionan hoy y puede cambiar a medida que el proyecto evolucione.</p>
+    <p>
+      Shinobi Karaoke es un proyecto de software libre a cargo de{' '}
+      {CREADORES.map(({ nombre }) => nombre).join(' y ')}. En este documento, «nosotros» se refiere
+      a quienes lo mantienen.
+    </p>
+    <p>
+      Esta política se aplica a la aplicación de escritorio y a este sitio web. Describe cómo
+      funcionan hoy y puede cambiar a medida que el proyecto evolucione.
+    </p>
 
     <h2>Información que se trata</h2>
     <h3>Al usar la aplicación</h3>
-    <p>Las canciones, las letras, las listas, los ajustes y el historial de lo que se cantó se guardan en su equipo. La separación de la voz también se realiza ahí.</p>
+    <p>
+      Las canciones, las letras, las listas, los ajustes y el historial de lo que se cantó se
+      guardan en su equipo. La separación de la voz también se realiza ahí.
+    </p>
     <p>Algunas funciones necesitan conectarse a servicios de terceros:</p>
-    <div class="tarjetas"><ListaDatos datos={CONEXIONES} /></div>
+    <div class="tarjetas">
+      <ListaDatos datos={CONEXIONES} />
+    </div>
 
     <h3>Al abrir una sala</h3>
-    <p>Los celulares se conectan a su equipo por la red local. La aplicación recibe el nombre que escribe cada persona y las canciones que pide. Ese nombre se muestra en la pantalla y en la cola, y puede quedar en el historial de su equipo. La conexión no va cifrada, por lo que recomendamos usar la sala en una red de confianza.</p>
+    <p>
+      Los celulares se conectan a su equipo por la red local. La aplicación recibe el nombre que
+      escribe cada persona y las canciones que pide. Ese nombre se muestra en la pantalla y en la
+      cola, y puede quedar en el historial de su equipo. La conexión no va cifrada, por lo que
+      recomendamos usar la sala en una red de confianza.
+    </p>
 
     <h3>Al visitar este sitio web</h3>
-    <p>El sitio se aloja en Cloudflare, que trata datos técnicos como la dirección IP, el navegador y la página solicitada para entregar el contenido y protegerlo.</p>
+    <p>
+      El sitio se aloja en Cloudflare, que trata datos técnicos como la dirección IP, el navegador y
+      la página solicitada para entregar el contenido y protegerlo.
+    </p>
 
     <h3>Al comunicarse con nosotros</h3>
-    <p>Las incidencias se gestionan en GitHub y son públicas. Le recomendamos no incluir en ellas datos personales.</p>
+    <p>
+      Las incidencias se gestionan en GitHub y son públicas. Le recomendamos no incluir en ellas
+      datos personales.
+    </p>
 
     <h2 id="cookies">Cookies y analítica</h2>
-    <p>En la fecha de esta versión, el sitio no utiliza cookies propias ni herramientas de analítica. Guarda en su navegador el último fondo animado que se mostró, para no repetirlo en la siguiente visita.</p>
-    <p>Más adelante podríamos usar cookies o herramientas de analítica, propias o de terceros, para entender cómo se usa el sitio y mejorarlo. En ese caso, actualizaremos esta sección para indicar qué se recoge, con qué fin y quién lo trata, y pediremos su consentimiento cuando la ley lo requiera.</p>
+    <p>
+      En la fecha de esta versión, el sitio no utiliza cookies propias ni herramientas de analítica.
+      Guarda en su navegador el último fondo animado que se mostró, para no repetirlo en la
+      siguiente visita.
+    </p>
+    <p>
+      Más adelante podríamos usar cookies o herramientas de analítica, propias o de terceros, para
+      entender cómo se usa el sitio y mejorarlo. En ese caso, actualizaremos esta sección para
+      indicar qué se recoge, con qué fin y quién lo trata, y pediremos su consentimiento cuando la
+      ley lo requiera.
+    </p>
 
     <h2>Servicios de terceros</h2>
-    <p>Los servicios mencionados en esta política pueden recibir su dirección IP y otros datos técnicos de la conexión. Cada uno los trata según su propia política de privacidad.</p>
+    <p>
+      Los servicios mencionados en esta política pueden recibir su dirección IP y otros datos
+      técnicos de la conexión. Cada uno los trata según su propia política de privacidad.
+    </p>
 
     <h2>Sus opciones y derechos</h2>
-    <p>Usted puede consultar, modificar y borrar desde la aplicación la información guardada en su equipo. También puede encontrarla en <b>Ajustes › Abrir carpeta de datos</b>. Desinstalar la aplicación no elimina esa carpeta.</p>
-    <p>Los datos que guarda este sitio en su navegador se borran desde los ajustes del propio navegador. Según el lugar donde viva, la ley puede reconocerle otros derechos sobre sus datos personales.</p>
+    <p>
+      Usted puede consultar, modificar y borrar desde la aplicación la información guardada en su
+      equipo. También puede encontrarla en <b>Ajustes › Abrir carpeta de datos</b>. Desinstalar la
+      aplicación no elimina esa carpeta.
+    </p>
+    <p>
+      Los datos que guarda este sitio en su navegador se borran desde los ajustes del propio
+      navegador. Según el lugar donde viva, la ley puede reconocerle otros derechos sobre sus datos
+      personales.
+    </p>
 
     <h2>Menores de edad</h2>
-    <p>La aplicación y el sitio no están dirigidos específicamente a menores de 13 años. Si los usa un menor, recomendamos que lo haga con la supervisión de una persona adulta.</p>
+    <p>
+      La aplicación y el sitio no están dirigidos específicamente a menores de 13 años. Si los usa
+      un menor, recomendamos que lo haga con la supervisión de una persona adulta.
+    </p>
 
     <h2>Cambios en esta política</h2>
-    <p>Podemos actualizar esta política cuando cambien la aplicación, el sitio o los servicios que utilizan. Publicaremos la versión vigente en esta página, con su fecha de actualización.</p>
+    <p>
+      Podemos actualizar esta política cuando cambien la aplicación, el sitio o los servicios que
+      utilizan. Publicaremos la versión vigente en esta página, con su fecha de actualización.
+    </p>
 
     <h2>Contacto</h2>
-    <p>Para consultas sobre esta política, puede abrir una <a href={ENLACES.problemas}>incidencia en GitHub</a>.</p>
+    <p>
+      Para consultas sobre esta política, puede abrir una{' '}
+      <a href={ENLACES.problemas}>incidencia en GitHub</a>.
+    </p>
   </section>
 </Pagina>
 

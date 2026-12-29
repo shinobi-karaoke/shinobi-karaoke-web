@@ -13,34 +13,44 @@ import { fechaLarga } from '../utiles/texto'
 >
   <Titular titulo="Novedades" texto="Lo más importante de cada versión estable." />
   <section>
-    {
-      VERSIONES.map(({ version, fecha, cambios, antesDeActualizar, ultimaConLinux }) => (
-        <article id={`v${version.replaceAll('.', '-')}`}>
-          <header>
-            <h2>{version}</h2>
-            <p><time datetime={fecha}>{fechaLarga(fecha)}</time></p>
-          </header>
-          <div>
-            {cambios.map(({ titulo, texto }) => (
-              <>
-                <h3>{titulo}</h3>
-                <p>{texto}</p>
-              </>
-            ))}
-            {antesDeActualizar && (
-              <p class="aviso"><b>Antes de actualizar,</b> {antesDeActualizar}</p>
-            )}
-            {ultimaConLinux && (
-              <p class="aviso">
-                <b>¿Usas Linux?</b> Esta es la última versión con instaladores para Linux. Puedes <a href={ENLACES.notas(version)}>descargarla en GitHub</a>, pero su desarrollo no continúa: no tendrá funciones nuevas ni correcciones.
-              </p>
-            )}
-            <p><a class="enlace" href={ENLACES.notas(version)}>Notas completas de la {version} en GitHub</a></p>
-          </div>
-        </article>
-      ))
-    }
-    <a class="enlace" href={ENLACES.versiones}>Todas las versiones en GitHub</a>
+    {VERSIONES.map(({ version, fecha, cambios, antesDeActualizar, ultimaConLinux }) => (
+      <article id={`v${version.replaceAll('.', '-')}`}>
+        <header>
+          <h2>{version}</h2>
+          <p>
+            <time datetime={fecha}>{fechaLarga(fecha)}</time>
+          </p>
+        </header>
+        <div>
+          {cambios.map(({ titulo, texto }) => (
+            <>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+            </>
+          ))}
+          {antesDeActualizar && (
+            <p class="aviso">
+              <b>Antes de actualizar,</b> {antesDeActualizar}
+            </p>
+          )}
+          {ultimaConLinux && (
+            <p class="aviso">
+              <b>¿Usas Linux?</b> Esta es la última versión con instaladores para Linux. Puedes{' '}
+              <a href={ENLACES.notas(version)}>descargarla en GitHub</a>, pero su desarrollo no
+              continúa: no tendrá funciones nuevas ni correcciones.
+            </p>
+          )}
+          <p>
+            <a class="enlace" href={ENLACES.notas(version)}>
+              Notas completas de la {version} en GitHub
+            </a>
+          </p>
+        </div>
+      </article>
+    ))}
+    <a class="enlace" href={ENLACES.versiones}>
+      Todas las versiones en GitHub
+    </a>
   </section>
 </Pagina>
 

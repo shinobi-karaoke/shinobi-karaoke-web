@@ -12,7 +12,7 @@ const INDICE = [
   ['cantar', 'Cantar'],
   ['fiesta', 'Abrir una sala'],
   ['atajos', 'Atajos'],
-  ['preguntas', 'Preguntas'],
+  ['preguntas', 'Preguntas']
 ]
 ---
 
@@ -21,53 +21,106 @@ const INDICE = [
   descripcion="Cómo convertir una canción en karaoke gratis: quitar la voz, poner la letra a tiempo, cantar en la tele y recibir pedidos desde el celular."
   miga="Guía"
 >
-  <Titular titulo="Cómo hacer tu primer karaoke" texto="Lo que pasa en cada paso y lo que te toca hacer a ti." />
+  <Titular
+    titulo="Cómo hacer tu primer karaoke"
+    texto="Lo que pasa en cada paso y lo que te toca hacer a ti."
+  />
   <section>
-    <nav aria-label="En esta página">{INDICE.map(([id, texto]) => <a href={`#${id}`}>{texto}</a>)}</nav>
+    <nav aria-label="En esta página">
+      {INDICE.map(([id, texto]) => (
+        <a href={`#${id}`}>{texto}</a>
+      ))}
+    </nav>
     <div>
       <article id="preparar">
         <h2>Prepara la app</h2>
-        <p>La primera vez, la app descarga su motor de audio: entre 1 y 6 GB según tu equipo, de 5 a 25 minutos. Pulsa <b>Preparar Shinobi Karaoke</b> y sigue con lo tuyo. Si se corta la conexión, continúa donde lo dejó.</p>
-        <p>¿Aún no la tienes? <a href="/descargar">Descárgala gratis</a>.</p>
+        <p>
+          La primera vez, la app descarga su motor de audio: entre 1 y 6 GB según tu equipo, de 5 a
+          25 minutos. Pulsa <b>Preparar Shinobi Karaoke</b> y sigue con lo tuyo. Si se corta la
+          conexión, continúa donde lo dejó.
+        </p>
+        <p>
+          ¿Aún no la tienes? <a href="/descargar">Descárgala gratis</a>.
+        </p>
       </article>
       <article id="anadir">
         <h2>Añade una canción</h2>
-        <p>Pulsa <b>Añadir canción</b> y elige un archivo, pega un enlace de YouTube o búscalo ahí mismo. Di si la canción tiene voz, es instrumental o ya es un karaoke en video.</p>
-        <p>La app propone título, artista y álbum; corrígelos si hace falta, porque con ellos busca la letra. Después separa la voz de la música y busca la letra sola. Puedes añadir más canciones mientras tanto.</p>
+        <p>
+          Pulsa <b>Añadir canción</b> y elige un archivo, pega un enlace de YouTube o búscalo ahí
+          mismo. Di si la canción tiene voz, es instrumental o ya es un karaoke en video.
+        </p>
+        <p>
+          La app propone título, artista y álbum; corrígelos si hace falta, porque con ellos busca
+          la letra. Después separa la voz de la música y busca la letra sola. Puedes añadir más
+          canciones mientras tanto.
+        </p>
       </article>
       <article id="letra">
         <h2>Revisa la letra</h2>
-        <p>Cuando la canción aparezca como <b>Lista para revisar</b>, ábrela y escúchala. Si dice <b>Elige la letra</b>, hay varias posibles y tú decides cuál.</p>
-        <p>La letra encontrada puede ir adelantada o atrasada, así que es normal corregir algunas líneas. Elige escuchar solo la <b>Voz</b> para oír bien cada entrada, y arrastra las líneas en la línea de tiempo.</p>
+        <p>
+          Cuando la canción aparezca como <b>Lista para revisar</b>, ábrela y escúchala. Si dice{' '}
+          <b>Elige la letra</b>, hay varias posibles y tú decides cuál.
+        </p>
+        <p>
+          La letra encontrada puede ir adelantada o atrasada, así que es normal corregir algunas
+          líneas. Elige escuchar solo la <b>Voz</b> para oír bien cada entrada, y arrastra las
+          líneas en la línea de tiempo.
+        </p>
       </article>
       <article id="estilo">
         <h2>Dale estilo</h2>
-        <p>En la pestaña <b>Estilo</b> cambias colores y tipo de letra, y puedes poner una imagen o un video de fondo. Si cantan varias personas, añádelas en <b>Funciones › Cantantes y coros</b> y asigna sus líneas con la tecla <kbd>C</kbd>.</p>
+        <p>
+          En la pestaña <b>Estilo</b> cambias colores y tipo de letra, y puedes poner una imagen o
+          un video de fondo. Si cantan varias personas, añádelas en{' '}
+          <b>Funciones › Cantantes y coros</b> y asigna sus líneas con la tecla <kbd>C</kbd>.
+        </p>
         <p>Cuando te guste, márcala como lista.</p>
       </article>
       <article id="cantar">
         <h2>Canta</h2>
-        <p>Pulsa <b>Reproducir</b> en la Biblioteca. Con <b>Otra pantalla…</b> mandas la letra a la tele, y con la <b>Cola</b> dejas preparadas las siguientes.</p>
+        <p>
+          Pulsa <b>Reproducir</b> en la Biblioteca. Con <b>Otra pantalla…</b> mandas la letra a la
+          tele, y con la <b>Cola</b> dejas preparadas las siguientes.
+        </p>
       </article>
       <article id="fiesta">
         <h2>Abre una sala para tus invitados</h2>
-        <p>En la cola, pulsa <b>Pedir desde el celular…</b> y elige qué pueden pedir: solo tus canciones listas o también karaokes de YouTube. Después pulsa <b>Abrir la sala</b>.</p>
-        <p>Tus invitados escanean el código QR con el celular, escriben su nombre y piden. Tienen que estar en la misma wifi. Si quieres decidir qué entra, marca <b>Aprobar cada canción antes de que entre en la cola</b>.</p>
-        <p>La conexión con los celulares no va cifrada: abre la sala solo en una red de confianza.</p>
+        <p>
+          En la cola, pulsa <b>Pedir desde el celular…</b> y elige qué pueden pedir: solo tus
+          canciones listas o también karaokes de YouTube. Después pulsa <b>Abrir la sala</b>.
+        </p>
+        <p>
+          Tus invitados escanean el código QR con el celular, escriben su nombre y piden. Tienen que
+          estar en la misma wifi. Si quieres decidir qué entra, marca{' '}
+          <b>Aprobar cada canción antes de que entre en la cola</b>.
+        </p>
+        <p>
+          La conexión con los celulares no va cifrada: abre la sala solo en una red de confianza.
+        </p>
       </article>
       <article id="atajos">
         <h2>Atajos al cantar</h2>
         <table>
-          <thead><tr><th scope="col">Tecla</th><th scope="col">Qué hace</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Tecla</th>
+              <th scope="col">Qué hace</th>
+            </tr>
+          </thead>
           <tbody>
-            {
-              ATAJOS.map(({ teclas, accion, combinada }) => (
-                <tr>
-                  <td>{teclas.map((tecla, i) => <>{i > 0 && (combinada && i === 1 ? ' + ' : ' ')}<kbd>{tecla}</kbd></>)}</td>
-                  <td>{accion}</td>
-                </tr>
-              ))
-            }
+            {ATAJOS.map(({ teclas, accion, combinada }) => (
+              <tr>
+                <td>
+                  {teclas.map((tecla, i) => (
+                    <>
+                      {i > 0 && (combinada && i === 1 ? ' + ' : ' ')}
+                      <kbd>{tecla}</kbd>
+                    </>
+                  ))}
+                </td>
+                <td>{accion}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </article>

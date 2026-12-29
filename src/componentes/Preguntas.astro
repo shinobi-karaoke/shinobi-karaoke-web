@@ -8,14 +8,12 @@ const { preguntas } = Astro.props as { preguntas: readonly Dato[] }
 <section id="preguntas">
   <h2>Preguntas frecuentes</h2>
   <div>
-    {
-      preguntas.map(({ titulo, texto }, i) => (
-        <details open={i === 0}>
-          <summary>{titulo}</summary>
-          <p set:html={conEnlaces(texto)} />
-        </details>
-      ))
-    }
+    {preguntas.map(({ titulo, texto }, i) => (
+      <details open={i === 0}>
+        <summary>{titulo}</summary>
+        <p set:html={conEnlaces(texto)} />
+      </details>
+    ))}
   </div>
 </section>
 

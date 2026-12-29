@@ -6,9 +6,20 @@ import { CREADORES, PIE } from '../datos/proyecto'
 <footer>
   <Logo />
   <p>
-    Software libre y gratuito, creado por {CREADORES.map(({ nombre, href }, i) => <>{i > 0 && ' y '}<a href={href}>{nombre}</a></>)}.
+    Software libre y gratuito, creado por{' '}
+    {CREADORES.map(({ nombre, href }, i) => (
+      <>
+        {i > 0 && ' y '}
+        <a href={href}>{nombre}</a>
+      </>
+    ))}
+    .
   </p>
-  <nav aria-label="Pie">{PIE.map(({ href, texto }) => <a href={href}>{texto}</a>)}</nav>
+  <nav aria-label="Pie">
+    {PIE.map(({ href, texto }) => (
+      <a href={href}>{texto}</a>
+    ))}
+  </nav>
 </footer>
 
 <style>

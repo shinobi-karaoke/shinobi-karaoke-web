@@ -33,7 +33,9 @@ const todos = miga ? [...esquemas, migas(Astro.site!, miga, ruta)] : esquemas
     <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
     <Encabezado actual={ruta} />
     <main id="contenido">
       <slot />

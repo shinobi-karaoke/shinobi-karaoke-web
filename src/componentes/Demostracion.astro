@@ -3,38 +3,74 @@ import { Image } from 'astro:assets'
 import ciudad from '../imagenes/ciudad.png'
 
 const OPCIONES = [
-  { clave: 'fondo', titulo: 'Fondo', valores: [['noche', 'Noche'], ['ciudad', 'Imagen'], ['mar', 'Mar'], ['papel', 'Papel'], ['bosque', 'Bosque']] },
-  { clave: 'letra', titulo: 'Letra', valores: [['montserrat', 'Montserrat'], ['oswald', 'Oswald'], ['lora', 'Lora'], ['bangers', 'Bangers']] },
-  { clave: 'cantan', titulo: 'Cantan', valores: [['duo', 'Dúo'], ['solo', 'Una persona']] },
+  {
+    clave: 'fondo',
+    titulo: 'Fondo',
+    valores: [
+      ['noche', 'Noche'],
+      ['ciudad', 'Imagen'],
+      ['mar', 'Mar'],
+      ['papel', 'Papel'],
+      ['bosque', 'Bosque']
+    ]
+  },
+  {
+    clave: 'letra',
+    titulo: 'Letra',
+    valores: [
+      ['montserrat', 'Montserrat'],
+      ['oswald', 'Oswald'],
+      ['lora', 'Lora'],
+      ['bangers', 'Bangers']
+    ]
+  },
+  {
+    clave: 'cantan',
+    titulo: 'Cantan',
+    valores: [
+      ['duo', 'Dúo'],
+      ['solo', 'Una persona']
+    ]
+  }
 ]
 ---
 
 <section id="prueba">
   <div class="cabecera">
     <h2>Así se ve cuando cantas</h2>
-    <p>La letra se ilumina al ritmo de la canción, y cada quien sabe cuándo entra. Cambia el estilo y míralo.</p>
+    <p>
+      La letra se ilumina al ritmo de la canción, y cada quien sabe cuándo entra. Cambia el estilo y
+      míralo.
+    </p>
   </div>
   <div id="escenario" data-fondo="noche" data-letra="montserrat" data-cantan="duo">
     <Image src={ciudad} alt="" width={1240} format="webp" quality={70} />
     <div id="lineas" aria-hidden="true"></div>
-    <p class="oculto">Demostración de la letra avanzando: dos cantantes, Ana y Luis, se turnan las líneas.</p>
+    <p class="oculto">
+      Demostración de la letra avanzando: dos cantantes, Ana y Luis, se turnan las líneas.
+    </p>
   </div>
   <div class="mandos">
-    <button type="button" id="pausa">Pausar</button>
-    {
-      OPCIONES.map(({ clave, titulo, valores }) => (
-        <fieldset>
-          <legend>{titulo}</legend>
-          <div>
-            {valores.map(([valor, nombre], i) => (
-              <button type="button" data-opcion={clave} value={valor} aria-pressed={i === 0 ? 'true' : 'false'}>
-                {nombre}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      ))
-    }
+    <button type="button" id="pausa">
+      Pausar
+    </button>
+    {OPCIONES.map(({ clave, titulo, valores }) => (
+      <fieldset>
+        <legend>{titulo}</legend>
+        <div>
+          {valores.map(([valor, nombre], i) => (
+            <button
+              type="button"
+              data-opcion={clave}
+              value={valor}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {nombre}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+    ))}
   </div>
   <p class="nota">Letra inventada para esta demostración, sin sonido.</p>
 </section>
@@ -143,7 +179,9 @@ const OPCIONES = [
     padding: 0.35em 0.75em;
     border: 0.13em solid var(--voz);
     border-radius: 99px;
-    font: 700 0.42em/1 Atkinson, sans-serif;
+    font:
+      700 0.42em/1 Atkinson,
+      sans-serif;
     transition: background 0.35s;
   }
   #lineas :global(.entra i),
@@ -156,7 +194,11 @@ const OPCIONES = [
   }
   #lineas :global(span) {
     padding: 0.08em 0;
-    background: linear-gradient(90deg, var(--voz) var(--avance, 0%), var(--claro) var(--avance, 0%));
+    background: linear-gradient(
+      90deg,
+      var(--voz) var(--avance, 0%),
+      var(--claro) var(--avance, 0%)
+    );
     background-clip: text;
     color: transparent;
   }
@@ -189,7 +231,9 @@ const OPCIONES = [
     border-radius: 8px;
     background: #1c2231;
     color: #fff;
-    font: 700 16px/1 Atkinson, sans-serif;
+    font:
+      700 16px/1 Atkinson,
+      sans-serif;
     cursor: pointer;
   }
   button:hover {
