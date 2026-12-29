@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shinobi-karaoke-web",
+  "compatibility_date": "2026-12-01",
+  // Solo archivos estáticos: no hay código de Worker.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "shinobikaraoke.app", "custom_domain": true }],
+  // Sin copia en *.workers.dev, para no duplicar el contenido en los buscadores.
+  "workers_dev": false,
+  "preview_urls": false
+}

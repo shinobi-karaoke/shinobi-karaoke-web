@@ -1,0 +1,41 @@
+---
+import FondoAnimado from './FondoAnimado.astro'
+
+/** Cabecera de las páginas interiores, con el ecualizador detrás. */
+const { titulo, texto } = Astro.props as { titulo: string; texto: string }
+---
+
+<section>
+  <FondoAnimado />
+  <h1>{titulo}</h1>
+  <p>{texto}</p>
+  <slot />
+</section>
+
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+    margin-top: -72px;
+    padding-top: 170px;
+    padding-bottom: 90px;
+    border-bottom: 1px solid var(--linea);
+    background:
+      radial-gradient(ellipse 60% 90% at 70% 100%, #4a121b, transparent),
+      var(--noche);
+  }
+  h1,
+  p {
+    position: relative;
+  }
+  p {
+    margin-top: 18px;
+    font-size: 20px;
+  }
+  @media (max-width: 560px) {
+    section {
+      padding-top: 130px;
+      padding-bottom: 56px;
+    }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import Boton from './Boton.astro'
+import Logo from './Logo.astro'
+import { MENU } from '../datos/proyecto'
+
+const { actual } = Astro.props as { actual: string }
+---
+
+<header>
+  <a href="/" class="marca" aria-label="Shinobi Karaoke, inicio"><Logo tamano="chico" /></a>
+  <nav id="menu" aria-label="Principal">
+    {MENU.map(({ href, texto }) => <a href={href} aria-current={href === actual ? 'page' : undefined}>{texto}</a>)}
+    <a class="solo-movil" href="/descargar" aria-current={actual === '/descargar' ? 'page' : undefined}>Descargar</a>
+  </nav>
+  <div class="descarga"><Boton chico href="/descargar">Descargar</Boton></div>
+  <button type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<script>
+  const menu = document.getElementById('menu')!
+  const boton = document.getElementById('abrir-menu')!
+  const mostrar = (si: boolean) => {
+    menu.classList.toggle('abierto', si)
+    boton.setAttribute('aria-expanded', String(si))
+  }
+  boton.addEventListener('click', () => mostrar(!menu.classList.contains('abierto')))
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.classList.contains('abierto')) return
+    mostrar(false)
+    boton.focus()
+  })
+</script>
+
+<style>
+  header {
+    position: sticky;
+    z-index: 10;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: min(var(--ancho), calc(100% - 32px));
+    height: 60px;
+    margin: 12px auto 0;
+    padding: 0 10px 0 24px;
+    border: 1px solid #2b3245;
+    border-radius: 16px;
+    background: rgb(13 16 25 / 0.86);
+    backdrop-filter: blur(14px);
+  }
+  .marca {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .marca :global(.logo) {
+    width: auto;
+    height: 19px;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+  }
+  nav a {
+    padding: 10px 0;
+    color: var(--suave);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav a:hover,
+  nav [aria-current] {
+    color: var(--tinta);
+  }
+  nav [aria-current] {
+    font-weight: 700;
+  }
+  .solo-movil,
+  #abrir-menu {
+    display: none;
+  }
+  #abrir-menu {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--linea);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--tinta);
+    font: 700 16px/1 Atkinson, sans-serif;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    header {
+      gap: 12px;
+      padding-right: 8px;
+    }
+    #abrir-menu {
+      display: block;
+    }
+    .descarga {
+      margin-left: auto;
+    }
+    nav {
+      display: none;
+    }
+    nav.abierto {
+      position: absolute;
+      top: 66px;
+      left: 0;
+      right: 0;
+      display: grid;
+      gap: 0;
+      padding: 8px 24px 16px;
+      border: 1px solid #2b3245;
+      border-radius: 14px;
+      background: var(--noche);
+    }
+  }
+  @media (max-width: 560px) {
+    header {
+      padding-left: 16px;
+    }
+    .marca :global(.logo) {
+      height: 15px;
+    }
+    .descarga {
+      display: none;
+    }
+    #abrir-menu {
+      margin-left: auto;
+    }
+    .solo-movil {
+      display: block;
+    }
+  }
+</style>

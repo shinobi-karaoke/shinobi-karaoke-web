@@ -1,0 +1,58 @@
+---
+import '../estilos/index.css'
+import atkinson from '../estilos/fuentes/AtkinsonHyperlegibleNext-Regular.woff2?url'
+import montserrat from '../estilos/fuentes/Montserrat-Bold.woff2?url'
+import Encabezado from '../componentes/Encabezado.astro'
+import Pie from '../componentes/Pie.astro'
+import Seo from '../componentes/Seo.astro'
+import { migas, type Esquema } from '../utiles/esquemas'
+import { rutaPublica } from '../utiles/rutas'
+
+interface Props {
+  /** Título completo para buscadores y pestaña. */
+  titulo: string
+  descripcion: string
+  /** Nombre corto en la ruta «Inicio › …». Sin él, no hay ruta. */
+  miga?: string
+  esquemas?: Esquema[]
+  indexar?: boolean
+}
+const { titulo, descripcion, miga, esquemas = [], indexar = true } = Astro.props
+const ruta = rutaPublica(Astro.url.pathname)
+const todos = miga ? [...esquemas, migas(Astro.site!, miga, ruta)] : esquemas
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080d" />
+    <Seo titulo={titulo} descripcion={descripcion} esquemas={todos} indexar={indexar} />
+    <link rel="preload" href={montserrat} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Encabezado actual={ruta} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>
+
+<style>
+  .saltar {
+    position: absolute;
+    z-index: 20;
+    top: -60px;
+    left: 12px;
+    padding: 10px 16px;
+    background: var(--tinta);
+    color: var(--noche);
+  }
+  .saltar:focus {
+    top: 12px;
+  }
+</style>

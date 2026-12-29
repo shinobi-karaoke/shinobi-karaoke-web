@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from 'astro'
+import Captura from './Captura.astro'
+
+/** Tarjeta del mosaico de la portada. */
+interface Props {
+  href: string
+  imagen: ImageMetadata
+  titulo: string
+  texto: string
+  ancha?: boolean
+  enfoque: 'arriba' | 'centro' | 'abajo'
+}
+const { href, imagen, titulo, texto, ancha = false, enfoque } = Astro.props
+---
+
+<a href={href} class:list={['tarjeta', enfoque, { ancha }]}>
+  <Captura src={imagen} alt="" sizes={ancha ? '(max-width: 900px) 90vw, 740px' : '(max-width: 900px) 90vw, 540px'} />
+  <div>
+    <h3>{titulo}</h3>
+    <p>{texto}</p>
+  </div>
+</a>
+
+<style>
+  a {
+    grid-column: span 2;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  a:hover {
+    background:
+      linear-gradient(#1a2030, #1a2030) padding-box,
+      linear-gradient(#f0434e, #7a1c26) border-box;
+  }
+  .ancha {
+    grid-column: span 3;
+  }
+  a :global(img) {
+    width: 100%;
+    height: 300px;
+    border-bottom: 1px solid var(--linea);
+    object-fit: cover;
+  }
+  .arriba :global(img) {
+    object-position: 0 0;
+  }
+  .abajo :global(img) {
+    object-position: 0 100%;
+  }
+  div {
+    padding: 22px 24px 26px;
+  }
+  p {
+    margin-top: 4px;
+    color: var(--suave);
+  }
+  @media (max-width: 900px) {
+    a,
+    .ancha {
+      grid-column: 1 / -1;
+    }
+    a :global(img) {
+      height: 240px;
+    }
+  }
+  @media (max-width: 560px) {
+    a :global(img) {
+      height: 190px;
+    }
+  }
+</style>

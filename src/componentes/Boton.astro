@@ -1,0 +1,12 @@
+---
+/** Enlace con aspecto de botón. */
+interface Props {
+  href: string
+  variante?: 'principal' | 'vidrio'
+  chico?: boolean
+  id?: string
+}
+const { href, variante = 'principal', chico = false, id } = Astro.props
+---
+
+<a class:list={['boton', { vidrio: variante === 'vidrio', chico }]} id={id} href={href}><slot /></a>

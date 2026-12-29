@@ -1,0 +1,78 @@
+---
+import Boton from './Boton.astro'
+import ListaDatos from './ListaDatos.astro'
+import { FIESTA } from '../datos/portada'
+import celular from '../imagenes/celular.png'
+import tele from '../imagenes/tele.png'
+import Captura from './Captura.astro'
+---
+
+<section id="fiesta">
+  <div class="texto">
+    <p class="nuevo">Nuevo en la 0.3.0</p>
+    <h2>Arma tu fiesta de karaoke</h2>
+    <ListaDatos datos={FIESTA} />
+    <Boton variante="vidrio" href="/guia#fiesta">Cómo abrir una sala</Boton>
+  </div>
+  <div class="pantallas">
+    <Captura class="tele" src={tele} alt="La tele muestra la letra, quién canta y un código QR para pedir canciones" sizes="(max-width: 900px) 90vw, 700px" />
+    <Captura class="celular" src={celular} alt="El celular de una invitada con la lista de canciones y el botón Pedir" sizes="160px" />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    align-items: center;
+    gap: 48px clamp(28px, 5vw, 72px);
+    background:
+      radial-gradient(ellipse 50% 70% at 80% 50%, #3a0f18, transparent),
+      var(--panel);
+  }
+  .nuevo {
+    margin-bottom: 12px;
+    color: var(--oro);
+    font-weight: 700;
+  }
+  .texto :global(dl) {
+    display: grid;
+    gap: 22px;
+    margin-block: 30px;
+  }
+  .pantallas {
+    position: relative;
+    padding-bottom: 72px;
+  }
+  .pantallas :global(.tele) {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px #4a5369,
+      0 0 0 9px #11141e,
+      0 0 0 10px #363e52;
+  }
+  .pantallas :global(.celular) {
+    position: absolute;
+    left: -32px;
+    bottom: 0;
+    width: 22%;
+    max-width: 200px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 1px #4a5369,
+      0 0 0 7px #11141e,
+      0 0 0 8px #363e52,
+      0 24px 50px rgb(0 0 0 / 0.6);
+  }
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pantallas :global(.celular) {
+      left: 8px;
+    }
+  }
+</style>

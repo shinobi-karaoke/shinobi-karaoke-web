@@ -1,0 +1,43 @@
+---
+import { NOMBRE } from '../datos/proyecto'
+import type { Esquema } from '../utiles/esquemas'
+import { rutaPublica } from '../utiles/rutas'
+
+interface Props {
+  titulo: string
+  descripcion: string
+  esquemas: Esquema[]
+  indexar: boolean
+}
+const { titulo, descripcion, esquemas, indexar } = Astro.props
+const canonica = new URL(rutaPublica(Astro.url.pathname), Astro.site).href
+const imagen = new URL('/compartir.jpg', Astro.site).href
+const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': esquemas }).replaceAll('<', '\\u003c')
+---
+
+<title>{titulo}</title>
+<meta name="description" content={descripcion} />
+{indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+{indexar && <meta name="robots" content="max-image-preview:large" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={NOMBRE} />
+<meta property="og:locale" content="es_LA" />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descripcion} />
+{indexar && <meta property="og:url" content={canonica} />}
+<meta property="og:image" content={imagen} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Shinobi Karaoke: karaoke gratis en tu computadora, para Windows y Mac" />
+<meta name="twitter:card" content="summary_large_image" />
+
+{/* Google no admite SVG en sus resultados: usa el .ico o el .png. */}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/icono-96.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+{esquemas.length > 0 && <script is:inline type="application/ld+json" set:html={datos} />}

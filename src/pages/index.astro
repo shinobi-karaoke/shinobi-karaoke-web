@@ -1,0 +1,104 @@
+---
+import Boton from '../componentes/Boton.astro'
+import ListaDatos from '../componentes/ListaDatos.astro'
+import { getImage } from 'astro:assets'
+import Demostracion from '../componentes/Demostracion.astro'
+import Fiesta from '../componentes/Fiesta.astro'
+import Heroe from '../componentes/Heroe.astro'
+import Pasos from '../componentes/Pasos.astro'
+import Pieza from '../componentes/Pieza.astro'
+import { CIFRAS, PIEZAS, PRINCIPIOS } from '../datos/portada'
+import { ENLACES } from '../datos/proyecto'
+import reproductor from '../imagenes/reproductor.png'
+import Pagina from '../plantillas/Pagina.astro'
+import { esquemasDePortada } from '../utiles/esquemas'
+
+const descripcion = 'Karaoke gratis para Windows y Mac: quita la voz de tus canciones, sincroniza la letra y canta a pantalla completa. Sin cuentas ni anuncios.'
+const captura = await getImage({ src: reproductor, format: 'webp' })
+const esquemas = esquemasDePortada(Astro.site!, descripcion, new URL(captura.src, Astro.site).href)
+---
+
+<Pagina titulo="Shinobi Karaoke: karaoke gratis para PC y Mac" descripcion={descripcion} esquemas={esquemas}>
+  <Heroe />
+  <Demostracion />
+  <Fiesta />
+  <section class="estudio">
+    <div class="cabecera">
+      <h2>Un estudio completo en una app</h2>
+      <ListaDatos datos={CIFRAS} />
+    </div>
+    <div class="rejilla">{PIEZAS.map((pieza) => <Pieza {...pieza} />)}</div>
+    <Boton variante="vidrio" href="/funciones">Ver todas las funciones</Boton>
+  </section>
+  <Pasos />
+  <section class="comunidad" id="proyecto">
+    <div>
+      <h2>Karaoke gratis, hecho por quienes cantan</h2>
+      <p>Shinobi Karaoke nace como un pasatiempo y se comparte como software libre. Queremos que crezca como un proyecto de comunidad, hecho entre personas aficionadas al karaoke, cantantes y autores.</p>
+      <p><a class="enlace" href={ENLACES.problemas}>Cuéntanos qué mejorarías</a></p>
+    </div>
+    <ListaDatos datos={PRINCIPIOS} />
+  </section>
+</Pagina>
+
+<style>
+  .estudio {
+    background: var(--panel);
+  }
+  .cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 48px;
+  }
+  .cabecera h2 {
+    max-width: 14ch;
+  }
+  .cabecera :global(dl) {
+    display: flex;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .cabecera :global(dl > div) {
+    padding-left: 20px;
+    border-left: 3px solid var(--rojo-vivo);
+  }
+  .cabecera :global(dt) {
+    font: 700 clamp(30px, 3.6vw, 44px)/1 var(--titulos);
+    letter-spacing: -0.02em;
+  }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-block: 40px 32px;
+  }
+  .comunidad {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px 80px;
+    border-top: 1px solid var(--linea);
+  }
+  .comunidad p {
+    margin-top: 20px;
+    color: var(--suave);
+    font-size: 19px;
+  }
+  .comunidad .enlace {
+    color: var(--tinta);
+  }
+  .comunidad :global(dl) {
+    display: grid;
+    gap: 28px;
+  }
+  .comunidad :global(dl > div) {
+    padding-left: 20px;
+    border-left: 3px solid var(--rojo-vivo);
+  }
+  @media (max-width: 900px) {
+    .comunidad {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

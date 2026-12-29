@@ -1,0 +1,37 @@
+/* Oswald, Lora y Bangers solo se descargan si se eligen en la demostración. */
+@font-face {
+  font-family: Atkinson;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fuentes/AtkinsonHyperlegibleNext-Regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: Atkinson;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fuentes/AtkinsonHyperlegibleNext-Bold.woff2) format('woff2');
+}
+@font-face {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fuentes/Montserrat-Bold.woff2) format('woff2');
+}
+@font-face {
+  font-family: Oswald;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fuentes/Oswald-SemiBold.woff2) format('woff2');
+}
+@font-face {
+  font-family: Lora;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fuentes/Lora-Bold.woff2) format('woff2');
+}
+@font-face {
+  font-family: Bangers;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fuentes/Bangers-Regular.woff2) format('woff2');
+}

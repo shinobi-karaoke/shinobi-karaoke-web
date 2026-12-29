@@ -1,0 +1,84 @@
+---
+import Titular from '../componentes/Titular.astro'
+import { VERSIONES } from '../datos/novedades'
+import { ENLACES } from '../datos/proyecto'
+import Pagina from '../plantillas/Pagina.astro'
+import { fechaLarga } from '../utiles/texto'
+---
+
+<Pagina
+  titulo="Novedades y versiones · Shinobi Karaoke"
+  descripcion="Qué cambia en cada versión de Shinobi Karaoke: sala con código QR, karaokes en video, fondos con imagen, listas, dúos y más."
+  miga="Novedades"
+>
+  <Titular titulo="Novedades" texto="Lo más importante de cada versión estable." />
+  <section>
+    {
+      VERSIONES.map(({ version, fecha, cambios, antesDeActualizar, ultimaConLinux }) => (
+        <article id={`v${version.replaceAll('.', '-')}`}>
+          <header>
+            <h2>{version}</h2>
+            <p><time datetime={fecha}>{fechaLarga(fecha)}</time></p>
+          </header>
+          <div>
+            {cambios.map(({ titulo, texto }) => (
+              <>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </>
+            ))}
+            {antesDeActualizar && (
+              <p class="aviso"><b>Antes de actualizar,</b> {antesDeActualizar}</p>
+            )}
+            {ultimaConLinux && (
+              <p class="aviso">
+                <b>¿Usas Linux?</b> Esta es la última versión con instaladores para Linux. Puedes <a href={ENLACES.notas(version)}>descargarla en GitHub</a>, pero su desarrollo no continúa: no tendrá funciones nuevas ni correcciones.
+              </p>
+            )}
+            <p><a class="enlace" href={ENLACES.notas(version)}>Notas completas de la {version} en GitHub</a></p>
+          </div>
+        </article>
+      ))
+    }
+    <a class="enlace" href={ENLACES.versiones}>Todas las versiones en GitHub</a>
+  </section>
+</Pagina>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 20px 64px;
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--linea);
+  }
+  header p {
+    margin-top: 8px;
+    color: var(--suave);
+  }
+  h3 {
+    margin-top: 24px;
+  }
+  h3:first-child {
+    margin-top: 6px;
+  }
+  .aviso {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+    background: var(--panel-2);
+  }
+  .aviso + .aviso {
+    margin-top: 14px;
+  }
+  div > p:last-child {
+    margin-top: 16px;
+  }
+  @media (max-width: 900px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

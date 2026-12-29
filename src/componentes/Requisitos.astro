@@ -1,0 +1,92 @@
+---
+import { COLUMNAS, REQUISITOS } from '../datos/requisitos'
+---
+
+<section id="requerimientos">
+  <h2>Requerimientos del sistema</h2>
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        {COLUMNAS.map((columna) => <th scope="col">{columna}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        REQUISITOS.map(({ nombre, valores }) => (
+          <tr>
+            <th scope="row">{nombre}</th>
+            {valores.map((valor, i) => <td data-columna={COLUMNAS[i]}>{valor}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="nota">La primera vez se descargan entre 1 y 6 GB, según tu equipo. El espacio libre incluye esa preparación y 1 GB para canciones: unas 70, a 14 MB cada una. Las que vienen de FLAC o WAV ocupan unos 70 MB. No funciona en Mac con Intel ni en Windows con procesador ARM.</p>
+</section>
+
+<style>
+  table {
+    width: 100%;
+    margin-block: 36px 20px;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    border-spacing: 0;
+    overflow: hidden;
+    background: var(--tarjeta);
+  }
+  th,
+  td {
+    padding: 16px 20px;
+    border-top: 1px solid var(--linea);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th,
+  thead td {
+    border-top: 0;
+    background: var(--panel-2);
+  }
+  tbody th {
+    color: var(--suave);
+  }
+  .nota {
+    max-width: 75ch;
+  }
+
+  /* En pantallas chicas, cada fila es un bloque y cada valor lleva el nombre de su columna. */
+  @media (max-width: 760px) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    table,
+    tbody,
+    tr,
+    tbody th {
+      display: block;
+    }
+    tbody th {
+      padding-bottom: 4px;
+      color: var(--tinta);
+      font-size: 19px;
+    }
+    tbody tr:first-child th {
+      border-top: 0;
+    }
+    td {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-block: 6px;
+      border-top: 0;
+    }
+    td::before {
+      content: attr(data-columna);
+      color: var(--suave);
+    }
+    td:last-child {
+      padding-bottom: 18px;
+    }
+  }
+</style>

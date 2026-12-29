@@ -1,0 +1,138 @@
+---
+import Requisitos from '../componentes/Requisitos.astro'
+import Titular from '../componentes/Titular.astro'
+import { VERSION_ACTUAL } from '../datos/novedades'
+import { DESCARGAS, ENLACES, LINUX } from '../datos/proyecto'
+import Pagina from '../plantillas/Pagina.astro'
+import { fechaLarga } from '../utiles/texto'
+---
+
+<Pagina
+  titulo="Descargar karaoke gratis para Windows y Mac · Shinobi Karaoke"
+  descripcion="Descarga Shinobi Karaoke gratis para Windows 10 y 11 o Mac con chip Apple. Requerimientos y pasos de instalación, sin registro ni anuncios."
+  miga="Descargar"
+>
+  <Titular titulo="Descarga Shinobi Karaoke" texto="Gratis, sin registro y sin anuncios." />
+  <section class="descargar" id="descargar">
+    <h2>Elige tu sistema</h2>
+    <p class="nota">Versión {VERSION_ACTUAL.version}, del {fechaLarga(VERSION_ACTUAL.fecha)}. <a href="/novedades">Qué trae de nuevo</a></p>
+    <div class="sistemas">
+      {
+        DESCARGAS.map(({ so, nombre, requisito, accion, href }) => (
+          <a class="tarjeta" data-so={so} href={href}>
+            <b>{nombre}</b>
+            <span>{requisito}</span>
+            <em>{accion}</em>
+          </a>
+        ))
+      }
+    </div>
+    <p>¿Usas Linux? La <a href={LINUX.href}>{LINUX.version}</a> es la última versión que funciona ahí; ya no se desarrolla. También están <a href={ENLACES.versiones}>todas las versiones anteriores</a>.</p>
+  </section>
+  <Requisitos />
+  <section class="instalar" id="instalar">
+    <h2>Tu sistema te mostrará un aviso</h2>
+    <p>Es normal: la app aún no lleva la firma comercial con la que Windows y macOS reconocen a quien hace un programa. El aviso no significa que haya un virus. Continúa solo si la descargaste desde aquí o desde la <a href={ENLACES.versiones}>página del proyecto</a>. Si tu sistema dice que detectó software malicioso, no la abras y <a href={ENLACES.problemas}>avísanos</a>.</p>
+    <div class="dos">
+      <article id="windows">
+        <h3>En Windows</h3>
+        <ol>
+          <li>Abre el archivo que descargaste.</li>
+          <li>Si aparece <b>Windows protegió su PC</b>, pulsa <b>Más información</b>.</li>
+          <li>Pulsa <b>Ejecutar de todas formas</b>.</li>
+          <li>La app se instala sola y se abre al terminar.</li>
+        </ol>
+        <p>Con el Control inteligente de aplicaciones de Windows 11 activado no se puede instalar por ahora.</p>
+      </article>
+      <article id="mac">
+        <h3>En Mac</h3>
+        <ol>
+          <li>Abre el <b>.dmg</b> y arrastra Shinobi Karaoke a <b>Aplicaciones</b>.</li>
+          <li>Ábrela desde ahí. Cuando macOS avise, pulsa <b>Aceptar</b> o <b>Listo</b>, no «Mover a la Papelera».</li>
+          <li>Ve a <b>Configuración del Sistema › Privacidad y seguridad</b>, baja hasta Seguridad y pulsa <b>Abrir de todos modos</b>.</li>
+          <li>Confirma, con tu contraseña si te la pide.</li>
+        </ol>
+        <p>Solo hace falta la primera vez. Los Mac con Intel no son compatibles.</p>
+      </article>
+    </div>
+    <a class="enlace" href={ENLACES.instalar}>Guía completa: problemas, actualizar y desinstalar</a>
+  </section>
+</Pagina>
+
+<script>
+  import { sistema } from '../scripts/descarga'
+  if (sistema) document.querySelector(`[data-so=${sistema}]`)?.classList.add('tuyo')
+</script>
+
+<style>
+  .descargar,
+  .instalar {
+    background: var(--panel);
+  }
+  .descargar .nota {
+    margin-top: 14px;
+  }
+  .sistemas,
+  .dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-block: 36px;
+  }
+  .sistemas a {
+    display: grid;
+    gap: 4px;
+    padding: 28px;
+    text-decoration: none;
+  }
+  .sistemas a:hover {
+    background:
+      linear-gradient(#1f2638, #1f2638) padding-box,
+      var(--borde) border-box;
+  }
+  .sistemas a.tuyo {
+    background:
+      linear-gradient(180deg, #c8303b, #8d1b25) padding-box,
+      linear-gradient(#ff8b93, #8d1b25) border-box;
+  }
+  .sistemas b {
+    font: 700 30px/1.1 var(--titulos);
+  }
+  .sistemas em {
+    margin-top: 18px;
+    font-style: normal;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+  .instalar > p {
+    max-width: 75ch;
+    margin-top: 18px;
+  }
+  article {
+    padding: 26px;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: var(--panel-2);
+  }
+  article ol {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0;
+    padding-left: 22px;
+  }
+  article p {
+    color: var(--suave);
+  }
+  @media (max-width: 900px) {
+    .dos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .sistemas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

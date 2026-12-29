@@ -1,0 +1,22 @@
+---
+import Boton from '../componentes/Boton.astro'
+import ListaDatos from '../componentes/ListaDatos.astro'
+import Detalle from '../componentes/Detalle.astro'
+import Titular from '../componentes/Titular.astro'
+import { DETALLES, OTRAS } from '../datos/funciones'
+import Pagina from '../plantillas/Pagina.astro'
+---
+
+<Pagina
+  titulo="Funciones del programa de karaoke · Shinobi Karaoke"
+  descripcion="Quitar la voz, letra sincronizada, dúos y coros, sala para pedir canciones desde el celular, segunda pantalla, fondos propios y exportación a video."
+  miga="Funciones"
+>
+  <Titular titulo="Todo lo que necesitas para tu noche de karaoke" texto="Desde el archivo de audio hasta la última canción de la cola, en un solo programa." />
+  {DETALLES.map((detalle, i) => <Detalle {...detalle} inverso={i % 2 === 1} />)}
+  <section class="tarjetas">
+    <h2>Y también</h2>
+    <ListaDatos datos={OTRAS} />
+    <Boton href="/descargar">Descargar gratis</Boton>
+  </section>
+</Pagina>

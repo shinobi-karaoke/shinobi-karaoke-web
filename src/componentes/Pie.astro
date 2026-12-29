@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro'
+import { CREADORES, PIE } from '../datos/proyecto'
+---
+
+<footer>
+  <Logo />
+  <p>
+    Software libre y gratuito, creado por {CREADORES.map(({ nombre, href }, i) => <>{i > 0 && ' y '}<a href={href}>{nombre}</a></>)}.
+  </p>
+  <nav aria-label="Pie">{PIE.map(({ href, texto }) => <a href={href}>{texto}</a>)}</nav>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+    padding: 40px max(var(--lado), calc((100% - var(--ancho)) / 2));
+    border-top: 1px solid var(--linea);
+    color: var(--suave);
+  }
+  footer :global(.logo) {
+    width: auto;
+    height: 24px;
+    color: var(--tinta);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-left: auto;
+  }
+  nav a {
+    padding: 10px 0;
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 560px) {
+    nav {
+      margin-left: 0;
+    }
+  }
+</style>

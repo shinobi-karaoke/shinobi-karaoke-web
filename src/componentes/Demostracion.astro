@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets'
+import ciudad from '../imagenes/ciudad.png'
+
+const OPCIONES = [
+  { clave: 'fondo', titulo: 'Fondo', valores: [['noche', 'Noche'], ['ciudad', 'Imagen'], ['mar', 'Mar'], ['papel', 'Papel'], ['bosque', 'Bosque']] },
+  { clave: 'letra', titulo: 'Letra', valores: [['montserrat', 'Montserrat'], ['oswald', 'Oswald'], ['lora', 'Lora'], ['bangers', 'Bangers']] },
+  { clave: 'cantan', titulo: 'Cantan', valores: [['duo', 'Dúo'], ['solo', 'Una persona']] },
+]
+---
+
+<section id="prueba">
+  <div class="cabecera">
+    <h2>Así se ve cuando cantas</h2>
+    <p>La letra se ilumina al ritmo de la canción, y cada quien sabe cuándo entra. Cambia el estilo y míralo.</p>
+  </div>
+  <div id="escenario" data-fondo="noche" data-letra="montserrat" data-cantan="duo">
+    <Image src={ciudad} alt="" width={1240} format="webp" quality={70} />
+    <div id="lineas" aria-hidden="true"></div>
+    <p class="oculto">Demostración de la letra avanzando: dos cantantes, Ana y Luis, se turnan las líneas.</p>
+  </div>
+  <div class="mandos">
+    <button type="button" id="pausa">Pausar</button>
+    {
+      OPCIONES.map(({ clave, titulo, valores }) => (
+        <fieldset>
+          <legend>{titulo}</legend>
+          <div>
+            {valores.map(([valor, nombre], i) => (
+              <button type="button" data-opcion={clave} value={valor} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {nombre}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </div>
+  <p class="nota">Letra inventada para esta demostración, sin sonido.</p>
+</section>
+
+<script>
+  import '../scripts/demostracion'
+</script>
+
+<style>
+  .cabecera {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 16px 48px;
+    margin-bottom: 32px;
+  }
+  .cabecera p {
+    color: var(--suave);
+    font-size: 19px;
+  }
+  #escenario {
+    --claro: #fff;
+    position: relative;
+    display: grid;
+    place-content: center;
+    aspect-ratio: 16/8;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--fondo);
+    box-shadow:
+      0 0 0 1px #4a5369,
+      0 0 0 10px #11141e,
+      0 0 0 11px #363e52;
+    container-type: inline-size;
+  }
+  [data-fondo='noche'] {
+    --fondo: linear-gradient(135deg, #1b1238, #5a1c6b);
+  }
+  [data-fondo='mar'] {
+    --fondo: linear-gradient(135deg, #06233b, #0d6c86);
+  }
+  [data-fondo='bosque'] {
+    --fondo: linear-gradient(135deg, #0c2b20, #1f7a52);
+  }
+  #escenario[data-fondo='papel'] {
+    --fondo: linear-gradient(135deg, #fff3dc, #f7cdb9);
+    --claro: #2b1a14;
+  }
+  #escenario img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    opacity: 0;
+  }
+  #escenario[data-fondo='ciudad'] img {
+    opacity: 1;
+  }
+  [data-letra='montserrat'] {
+    --fuente: Montserrat;
+  }
+  [data-letra='oswald'] {
+    --fuente: Oswald;
+  }
+  [data-letra='lora'] {
+    --fuente: Lora;
+  }
+  [data-letra='bangers'] {
+    --fuente: Bangers;
+  }
+  #lineas {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 5cqw;
+    color: var(--claro);
+    font-family: var(--fuente), system-ui, sans-serif;
+    font-size: 4.3cqw;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+  }
+  [data-letra='bangers'] #lineas {
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  /* Las líneas las crea el script: no llevan el atributo de estilos del componente. */
+  #lineas :global(div) {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    opacity: 0.38;
+    transition: opacity 0.35s;
+  }
+  #lineas :global(.entra) {
+    opacity: 0.68;
+  }
+  #lineas :global(.canta) {
+    opacity: 1;
+  }
+  #lineas :global(i) {
+    flex: none;
+    padding: 0.35em 0.75em;
+    border: 0.13em solid var(--voz);
+    border-radius: 99px;
+    font: 700 0.42em/1 Atkinson, sans-serif;
+    transition: background 0.35s;
+  }
+  #lineas :global(.entra i),
+  #lineas :global(.canta i) {
+    background: var(--voz);
+    color: #111;
+  }
+  [data-cantan='solo'] #lineas :global(i) {
+    display: none;
+  }
+  #lineas :global(span) {
+    padding: 0.08em 0;
+    background: linear-gradient(90deg, var(--voz) var(--avance, 0%), var(--claro) var(--avance, 0%));
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mandos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 20px 36px;
+    margin-top: 34px;
+    padding: 20px 24px;
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    background: var(--panel-2);
+  }
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 700;
+  }
+  fieldset div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #465069;
+    border-radius: 8px;
+    background: #1c2231;
+    color: #fff;
+    font: 700 16px/1 Atkinson, sans-serif;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #2a3246;
+  }
+  button[aria-pressed='true'] {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: #10131c;
+  }
+  #pausa {
+    min-width: 112px;
+    border-color: var(--rojo);
+    background: var(--rojo);
+  }
+  .nota {
+    margin-top: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .cabecera {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    #escenario {
+      aspect-ratio: 4/3;
+    }
+    #lineas {
+      gap: 9cqw;
+      padding: 0 3cqw;
+      font-size: 5cqw;
+    }
+    #lineas :global(div) {
+      flex-direction: column;
+      gap: 0.5em;
+    }
+    #lineas :global(i) {
+      font-size: 12px;
+    }
+  }
+</style>

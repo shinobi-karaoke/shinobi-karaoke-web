@@ -1,0 +1,106 @@
+---
+import Boton from './Boton.astro'
+import reproductor from '../imagenes/reproductor.png'
+import Captura from './Captura.astro'
+import FondoAnimado from './FondoAnimado.astro'
+import Ninja from './Ninja.astro'
+import SelectorDeFondo from './SelectorDeFondo.astro'
+---
+
+<section>
+  <FondoAnimado />
+  <SelectorDeFondo />
+  <div class="frente">
+    <h1>Aplicación gratuita de karaoke</h1>
+    <p>Quita la voz de tus canciones, pon la letra a tiempo y canta a pantalla completa. Software libre, en tu propia computadora.</p>
+    <div class="acciones">
+      <Boton id="descarga-principal" href="/descargar">Descargar gratis</Boton>
+      <Boton variante="vidrio" href="#prueba">Ver cómo se canta</Boton>
+    </div>
+    <p class="nota" id="nota-sistema">Para Windows 10 y 11, y Mac con chip Apple.</p>
+  </div>
+  <div class="ventana" data-ventana>
+    <Ninja />
+    <Captura
+      prioritaria
+      src={reproductor}
+      alt="Shinobi Karaoke a pantalla completa: canta Ana y la insignia de Luis avisa que entra enseguida"
+      sizes="(max-width: 1100px) 90vw, 1000px"
+    />
+  </div>
+</section>
+
+<script>
+  import { esMovil, sistema } from '../scripts/descarga'
+  if (sistema) {
+    document.getElementById('descarga-principal')!.textContent = sistema === 'windows' ? 'Descargar para Windows' : 'Descargar para Mac'
+  } else if (esMovil) {
+    document.getElementById('nota-sistema')!.textContent = 'Es una app de escritorio: descárgala desde una computadora con Windows o un Mac con chip Apple.'
+  }
+</script>
+
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+    margin-top: -72px;
+    padding-top: clamp(130px, 17vh, 180px);
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--linea);
+    background:
+      radial-gradient(ellipse 60% 46% at 50% 66%, #4a121b, transparent),
+      var(--noche);
+    text-align: center;
+  }
+  .frente {
+    position: relative;
+  }
+  h1 {
+    max-width: 20ch;
+    margin-inline: auto;
+    font-size: clamp(38px, 5.6vw, 68px);
+  }
+  p {
+    margin: 20px auto 0;
+    font-size: 19px;
+  }
+  .nota {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .ventana {
+    position: relative;
+    width: min(1000px, 100%);
+    margin: 128px auto 0;
+  }
+  .ventana :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 16px 16px 0 0;
+    box-shadow:
+      0 0 0 1px #4a5369,
+      0 0 0 9px #11141e,
+      0 0 0 10px #363e52;
+  }
+  @media (max-width: 1100px) {
+    section {
+      padding-top: 168px;
+    }
+  }
+  @media (max-width: 560px) {
+    .acciones :global(.boton) {
+      justify-content: center;
+      width: 100%;
+    }
+    .ventana {
+      margin-top: 156px;
+    }
+  }
+</style>

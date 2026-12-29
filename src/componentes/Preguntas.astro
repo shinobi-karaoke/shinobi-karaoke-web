@@ -1,0 +1,46 @@
+---
+import type { Dato } from '../tipos'
+import { conEnlaces } from '../utiles/texto'
+
+const { preguntas } = Astro.props as { preguntas: readonly Dato[] }
+---
+
+<section id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    {
+      preguntas.map(({ titulo, texto }, i) => (
+        <details open={i === 0}>
+          <summary>{titulo}</summary>
+          <p set:html={conEnlaces(texto)} />
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px 64px;
+  }
+  details {
+    border-bottom: 1px solid var(--linea);
+  }
+  summary {
+    padding: 18px 0;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  p {
+    padding-bottom: 22px;
+    color: var(--suave);
+  }
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

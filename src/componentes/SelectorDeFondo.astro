@@ -1,0 +1,69 @@
+---
+const FONDOS = [
+  { id: 'luna', nombre: 'Luna y estrellas', trazos: ['M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z', 'M17 3v4M15 5h4'] },
+  { id: 'ecualizador', nombre: 'Ecualizador', trazos: ['M4 20v-6M8 20V9M12 20V4M16 20v-9M20 20v-5'] },
+  { id: 'luces', nombre: 'Luces de escenario', trazos: ['M3 6.5 8 3l3 4.5L6 11Z', 'M13 8.5 21 12M8.5 12.5 11 21M11.5 11l6 6.5'] },
+]
+---
+
+<div id="selector-de-fondo" role="group" aria-label="Fondo animado">
+  {
+    FONDOS.map(({ id, nombre, trazos }) => (
+      <button type="button" data-fondo={id} title={nombre} aria-label={nombre} aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {trazos.map((d) => <path d={d} />)}
+        </svg>
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  div {
+    position: absolute;
+    z-index: 2;
+    top: 90px;
+    right: max(16px, calc((100% - var(--ancho)) / 2));
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid #2b3245;
+    border-radius: 14px;
+    background: rgb(13 16 25 / 0.86);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--suave);
+    cursor: pointer;
+  }
+  button:hover {
+    background: #1c2231;
+    color: var(--tinta);
+  }
+  button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: #10131c;
+  }
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 1100px) {
+    div {
+      right: 50%;
+      translate: 50% 0;
+    }
+  }
+</style>
