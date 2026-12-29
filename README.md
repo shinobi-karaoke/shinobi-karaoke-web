@@ -68,7 +68,7 @@ Usa Microsoft Edge y una biblioteca temporal con canciones, artistas y letras in
 
 El dominio está en `astro.config.mjs`, `public/robots.txt` y `wrangler.jsonc`.
 
-`public/_headers` lleva una política de seguridad estricta: el sitio solo carga archivos propios. Si algún día añades un servicio externo, permítelo ahí y descríbelo en la política de privacidad.
+`public/_headers` lleva una política de seguridad estricta: el sitio solo carga archivos propios y el script de Cloudflare Web Analytics, que se activa en el panel de Cloudflare. Si algún día añades un servicio externo, permítelo ahí y descríbelo en la política de privacidad.
 
 ## Licencia
 

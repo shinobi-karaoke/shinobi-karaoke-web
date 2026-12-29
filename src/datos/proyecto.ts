@@ -10,6 +10,8 @@ export const ENLACES = {
   versiones: `${REPO}/releases`,
   instalar: `${REPO}/blob/main/INSTALAR.md`,
   licencia: `${REPO}/blob/main/LICENSE`,
+  analitica:
+    'https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/',
   notas: (version: string) => `${REPO}/releases/tag/v${version}`
 }
 
